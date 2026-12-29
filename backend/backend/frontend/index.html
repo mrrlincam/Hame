@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GD8688 - Premium Virtual Game Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&family=Poppins:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- ការណែនាំឱ្យបង្វិលអេក្រង់ផ្ដេកពេលបើកលើទូរស័ព្ទបញ្ឈរ -->
+    <div id="rotateNotice" class="rotate-overlay">
+        <div class="rotate-box">
+            <i class="fas fa-mobile-alt rotate-icon"></i>
+            <h3 data-i18n="rotate_title">សូមបង្វិលទូរស័ព្ទរបស់អ្នកឱ្យផ្ដេក (Landscape)</h3>
+            <p data-i18n="rotate_desc">ដើម្បីទទួលបានបទពិសោធន៍លេងហ្គេមល្អបំផុត</p>
+            <button class="btn-gold-sm" onclick="dismissRotateNotice()">បន្តប្រើប្រាស់</button>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         ១. អេក្រង់ចូលប្រព័ន្ធ (LOGIN SCREEN)
+         ========================================== -->
+    <section id="loginScreen" class="screen active">
+        <div class="floating-cards-bg"></div>
+        <div class="login-container">
+            <div class="mascot-area">
+                <div class="crown-glow">👑</div>
+                <div class="mascot-avatar">👸✨</div>
+                <div class="floating-coin c1">🪙</div>
+                <div class="floating-coin c2">🪙</div>
+                <div class="floating-coin c3">💰</div>
+            </div>
+
+            <div class="brand-area">
+                <div class="logo-3d">GD8688</div>
+                <p class="subtitle-gold" data-i18n="virtual_badge">VIRTUAL COIN GAMING PLATFORM</p>
+
+                <div class="login-buttons-group">
+                    <button class="btn-login-option btn-account" onclick="openModal('loginModal')">
+                        <i class="fas fa-user-circle"></i>
+                        <span data-i18n="btn_account_login">ប្រើគណនី</span>
+                    </button>
+                    <button class="btn-login-option btn-register-trigger" onclick="openModal('registerModal')">
+                        <i class="fas fa-user-plus"></i>
+                        <span data-i18n="btn_register">ចុះឈ្មោះថ្មី</span>
+                    </button>
+                    <button class="btn-login-option btn-quick-demo" onclick="quickDemoLogin()">
+                        <i class="fas fa-bolt"></i>
+                        <span data-i18n="btn_guest_demo">លេងសាកល្បងភ្លាមៗ</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <button class="floating-lang-btn" onclick="openModal('settingsModal')">
+            <i class="fas fa-globe"></i> <span id="currentLangLabel">ខ្មែរ</span>
+        </button>
+    </section>
+
+    <!-- ==========================================
+         ២. អេក្រង់ GAME LOBBY (ទំព័រមេ)
+         ========================================== -->
+    <section id="lobbyScreen" class="screen">
+        <!-- របារខាងលើ (TOP BAR) -->
+        <header class="top-bar">
+            <div class="user-profile-pill" onclick="openModal('profileModal')">
+                <div class="avatar-ring">
+                    <img id="userAvatarImg" src="https://api.dicebear.com/7.x/avataaars/svg?seed=GD8688" alt="Avatar">
+                    <span class="vip-tag" id="userVipBadge">VIP 3</span>
+                </div>
+                <div class="user-meta">
+                    <div class="user-name" id="headerDisplayName">VIP Player 009</div>
+                    <div class="user-id">ID: <span id="headerAccountId">00902286</span></div>
+                </div>
+            </div>
+
+            <!-- ប្រអប់កាក់និម្មិត (VIRTUAL COINS) -->
+            <div class="wallet-pill" onclick="openModal('walletModal')">
+                <span class="coin-spin-icon">🪙</span>
+                <span class="coin-amount" id="headerCoinBalance">500.00</span>
+                <button class="btn-plus-coin"><i class="fas fa-plus"></i></button>
+            </div>
+
+            <!-- ឈ្មោះប្រព័ន្ធ និងប៊ូតុងមុខងារ -->
+            <div class="top-actions">
+                <div class="mini-brand">GD8688</div>
+                <a href="admin.html" id="adminPanelLink" class="icon-circle-btn admin-btn hidden" title="Admin Dashboard">
+                    <i class="fas fa-crown"></i>
+                </a>
+                <button class="icon-circle-btn" onclick="openModal('notifModal')">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge-dot" id="notifDot">1</span>
+                </button>
+                <button class="icon-circle-btn" onclick="openModal('settingsModal')">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- ផ្នែកកណ្ដាល (MAIN CONTENT) -->
+        <main class="lobby-main">
+            <!-- របារចំហៀងខាងឆ្វេង (LEFT SIDEBAR) -->
+            <aside class="left-sidebar">
+                <button class="side-tab" onclick="openModal('historyModal')">
+                    <i class="fas fa-history"></i>
+                    <span data-i18n="side_history">ប្រវត្តិលេង</span>
+                </button>
+                <button class="side-tab" onclick="openModal('walletModal')">
+                    <i class="fas fa-gift"></i>
+                    <span data-i18n="side_events">រង្វាន់ប្រចាំថ្ងៃ</span>
+                </button>
+                <button class="side-tab" onclick="openModal('profileModal')">
+                    <i class="fas fa-gem"></i>
+                    <span>VIP</span>
+                </button>
+                <button class="side-tab" onclick="showToast('ប្រព័ន្ធជំនួយការ 24/7 កំពុងបើកដំណើរការ!', 'info')">
+                    <i class="fas fa-headset"></i>
+                    <span data-i18n="side_support">ជំនួយការ</span>
+                </button>
+            </aside>
+
+            <!-- តំបន់បង្ហាញប្រភេទហ្គេម និងកាតហ្គេម -->
+            <div class="center-stage">
+                <!-- របារប្រភេទហ្គេម (CATEGORIES BAR) -->
+                <div class="category-bar-wrapper">
+                    <div class="category-pills" id="categoryPills">
+                        <button class="cat-pill active" data-cat="ALL" onclick="filterGames('ALL', this)">
+                            <i class="fas fa-th-large"></i> ALL
+                        </button>
+                        <button class="cat-pill" data-cat="HOT" onclick="filterGames('HOT', this)">
+                            <i class="fas fa-fire"></i> HOT
+                        </button>
+                        <button class="cat-pill" data-cat="FISH" onclick="filterGames('FISH', this)">
+                            <i class="fas fa-fish"></i> FISH
+                        </button>
+                        <button class="cat-pill" data-cat="SLOT" onclick="filterGames('SLOT', this)">
+                            <i class="fas fa-dice"></i> SLOT
+                        </button>
+                        <button class="cat-pill" data-cat="OTHER" onclick="filterGames('OTHER', this)">
+                            <i class="fas fa-gamepad"></i> OTHER
+                        </button>
+                    </div>
+                </div>
+
+                <!-- បញ្ជីកាតហ្គេម 3D (HORIZONTAL SCROLLABLE CARDS) -->
+                <div class="games-carousel" id="gamesGrid">
+                    <!-- កាតហ្គេមនឹងត្រូវបង្កើតដោយ JavaScript -->
+                </div>
+            </div>
+        </main>
+
+        <!-- របារខាងក្រោម (BOTTOM BAR) -->
+        <footer class="bottom-bar">
+            <div class="promo-ticker">
+                <i class="fas fa-bullhorn"></i>
+                <marquee behavior="scroll" direction="left">
+                    សូមស្វាគមន៍មកកាន់ GD8688 Virtual Gaming Platform! ប្រើប្រាស់កាក់និម្មិតសម្រាប់ការលេងកម្សាន្តសាកល្បងឥតគិតថ្លៃ ១០០% — គ្មានការភ្នាល់ ឬដកប្រាក់ពិតឡើយ។
+                </marquee>
+            </div>
+            <div class="bottom-cta-group">
+                <button class="btn-cta-gold" onclick="openModal('walletModal')">
+                    <i class="fas fa-coins"></i>
+                    <span data-i18n="btn_free_coins">ទទួលកាក់សាកល្បង</span>
+                </button>
+                <button class="btn-cta-green" onclick="openModal('historyModal')">
+                    <i class="fas fa-trophy"></i>
+                    <span data-i18n="btn_my_records">កំណត់ត្រាឈ្នះ</span>
+                </button>
+            </div>
+        </footer>
+    </section>
+
+    <!-- ==========================================
+         ៣. ផ្ទាំង POPUP MODALS ទាំងអស់
+         ========================================== -->
+
+    <!-- MODAL: LOGIN (ដូចក្នុងវីដេអូ 00:06 - 00:09) -->
+    <div id="loginModal" class="modal-backdrop">
+        <div class="modal-card purple-glass">
+            <button class="modal-close" onclick="closeModal('loginModal')"><i class="fas fa-times"></i></button>
+            <h2 class="modal-title-gold" data-i18n="login_modal_title">ចូលប្រើប្រាស់គណនី</h2>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <label data-i18n="label_account">គណនី (Account ID / Username)</label>
+                    <input type="text" id="loginUsername" value="00902286" placeholder="00902286 ឬ admin" required>
+                </div>
+                <div class="input-group">
+                    <label data-i18n="label_password">ពាក្យសម្ងាត់</label>
+                    <input type="password" id="loginPassword" value="123456" placeholder="••••••" required>
+                </div>
+                <div class="form-row-between">
+                    <label class="checkbox-gold">
+                        <input type="checkbox" id="rememberMe" checked>
+                        <span data-i18n="label_remember">ចងចាំគណនី</span>
+                    </label>
+                    <a href="javascript:void(0)" onclick="switchModal('loginModal','registerModal')" class="link-cyan" data-i18n="link_create_acc">បង្កើតគណនីថ្មី</a>
+                </div>
+                <button type="submit" class="btn-submit-gold">
+                    <span data-i18n="btn_submit_login">ចូល</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: REGISTER (ចុះឈ្មោះគណនីថ្មី) -->
+    <div id="registerModal" class="modal-backdrop">
+        <div class="modal-card purple-glass">
+            <button class="modal-close" onclick="closeModal('registerModal')"><i class="fas fa-times"></i></button>
+            <h2 class="modal-title-gold" data-i18n="register_modal_title">ចុះឈ្មោះគណនីថ្មី</h2>
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="input-group">
+                    <label>ឈ្មោះបង្ហាញ (Display Name)</label>
+                    <input type="text" id="regDisplayName" placeholder="ឧទាហរណ៍៖ Sokha VIP" required>
+                </div>
+                <div class="input-group">
+                    <label>ឈ្មោះគណនី (Username)</label>
+                    <input type="text" id="regUsername" placeholder="បញ្ចូល Username..." required>
+                </div>
+                <div class="input-group">
+                    <label>ពាក្យសម្ងាត់ (Password)</label>
+                    <input type="password" id="regPassword" placeholder="យ៉ាងតិច ៦ តួអក្សរ" required>
+                </div>
+                <button type="submit" class="btn-submit-gold">ចុះឈ្មោះ & ទទួល 200 កាក់</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: SETTINGS (ដូចក្នុងវីដេអូ 00:03) -->
+    <div id="settingsModal" class="modal-backdrop">
+        <div class="modal-card purple-glass">
+            <button class="modal-close" onclick="closeModal('settingsModal')"><i class="fas fa-times"></i></button>
+            <h2 class="modal-title-gold">SETTINGS</h2>
+
+            <div class="settings-toggles">
+                <button id="btnToggleSound" class="toggle-pill active" onclick="toggleAudio('sound')">
+                    <i class="fas fa-volume-up"></i> <span data-i18n="sound_on">បើកសំឡេង</span>
+                </button>
+                <button id="btnToggleMusic" class="toggle-pill active" onclick="toggleAudio('music')">
+                    <i class="fas fa-music"></i> <span data-i18n="music_on">បើកតន្ត្រី</span>
+                </button>
+            </div>
+
+            <div class="lang-section">
+                <p class="section-label" data-i18n="choose_lang">ភាសាដែលប្រើ</p>
+                <div class="lang-options">
+                    <button class="lang-item active" onclick="changeLanguage('km', this)">🇰🇭 ខ្មែរ</button>
+                    <button class="lang-item" onclick="changeLanguage('en', this)">🇺🇸 English</button>
+                    <button class="lang-item" onclick="changeLanguage('zh', this)">🇨🇳 繁體中文</button>
+                </div>
+            </div>
+
+            <button id="btnLogout" class="btn-danger-full hidden" onclick="handleLogout()">
+                <i class="fas fa-sign-out-alt"></i> <span data-i18n="btn_logout">ចាកចេញពីគណនី</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL: VIRTUAL WALLET / CLAIM COINS (ដូចក្នុងវីដេអូ 00:16 - 00:20) -->
+    <div id="walletModal" class="modal-backdrop">
+        <div class="modal-card purple-glass wide-modal">
+            <button class="modal-close" onclick="closeModal('walletModal')"><i class="fas fa-times"></i></button>
+            <h2 class="modal-title-gold">VIRTUAL COIN WALLET (កាបូបកាក់និម្មិត)</h2>
+            <p class="wallet-note">ប្រព័ន្ធទទួលកាក់និម្មិតឥតគិតថ្លៃសម្រាប់លេងសាកល្បង (គ្មានការចំណាយប្រាក់ពិត)</p>
+
+            <div class="coin-packages-grid">
+                <div class="coin-pack" onclick="claimFreeCoins(10)">
+                    <div class="pack-badge">FREE</div>
+                    <div class="pack-coin">🪙 10</div>
+                    <div class="pack-btn">ទទួលឥឡូវ</div>
+                </div>
+                <div class="coin-pack" onclick="claimFreeCoins(50)">
+                    <div class="pack-badge">FREE</div>
+                    <div class="pack-coin">🪙 50</div>
+                    <div class="pack-btn">ទទួលឥឡូវ</div>
+                </div>
+                <div class="coin-pack" onclick="claimFreeCoins(100)">
+                    <div class="pack-badge">POPULAR</div>
+                    <div class="pack-coin">🪙 100</div>
+                    <div class="pack-btn">ទទួលឥឡូវ</div>
+                </div>
+                <div class="coin-pack" onclick="claimFreeCoins(500)">
+                    <div class="pack-badge">VIP BONUS</div>
+                    <div class="pack-coin">💰 500</div>
+                    <div class="pack-btn">ទទួលឥឡូវ</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: PROFILE -->
+    <div id="profileModal" class="modal-backdrop">
+        <div class="modal-card purple-glass">
+            <button class="modal-close" onclick="closeModal('profileModal')"><i class="fas fa-times"></i></button>
+            <h2 class="modal-title-gold">ព័ត៌មានគណនី (USER PROFILE)</h2>
+            <div class="profile-summary">
+                <img id="profileModalImg" src="https://api.dicebear.com/7.x/avataaars/svg?seed=GD8688" alt="Avatar">
+                <div>
+                    <h3 id="profileModalName">VIP Player 009</h3>
+                    <p>Account ID: <strong id="profileModalId">00902286</strong></p>
+                    <p>កាក់និម្មិតសរុប៖ <strong class="text-gold" id="profileModalCoins">500</strong> 🪙</p>
+                </div>
+            </div>
+            <div class="input-group">
+                <label>កែប្រែឈ្មោះបង្ហាញ</label>
+                <input type="text" id="editDisplayNameInput" placeholder="បញ្ចូលឈ្មោះថ្មី...">
+            </div>
+            <button class="btn-submit-gold" onclick="updateProfileName()">រក្សាទុកការកែប្រែ</button>
+        </div>
+    </div>
+
+    <!-- MODAL: GAME HISTORY -->
+    <div id="historyModal" class="modal-backdrop">
+        <div class="modal-card purple-glass wide-modal">
+            <button class="modal-close" onclick="closeModal('historyModal')"><i class="fas fa-times"></i></button>
+            <h2 class="modal-title-gold">ប្រវត្តិការលេងហ្គេម (GAME HISTORY)</h2>
+            <div class="table-scroll">
+                <table class="premium-table">
+                    <thead>
+                        <tr>
+                            <th>ហ្គេម</th>
+                            <th>កាក់ប្រើ</th>
+                            <th>កាក់ឈ្នះ</th>
+                            <th>លទ្ធផល</th>
+                            <th>ពេលវេលា</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody">
+                        <tr><td colspan="5" style="text-align:center;">មិនទាន់មានប្រវត្តិលេងនៅឡើយទេ</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: NOTIFICATIONS -->
+    <div id="notifModal" class="modal-backdrop">
+        <div class="modal-card purple-glass">
+            <button class="modal-close" onclick="closeModal('notifModal')"><i class="fas fa-times"></i></button>
+            <h2 class="modal-title-gold">សារជូនដំណឹង (NOTIFICATIONS)</h2>
+            <div id="notifList" class="notif-list">
+                <div class="notif-item">
+                    <h4>🎉 សូមស្វាគមន៍មកកាន់ GD8688!</h4>
+                    <p>អ្នកអាចទទួលកាក់និម្មិតឥតគិតថ្លៃដើម្បីលេងសាកល្បងគ្រប់ហ្គេមទាំងអស់។</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOADING OVERLAY (កាក់មាសវិល ដូចវីដេអូ 00:09) -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="gold-coin-spinner">🪙</div>
+        <p id="loadingText">Loading...</p>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
