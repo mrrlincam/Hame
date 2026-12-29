@@ -1,0 +1,371 @@
+!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GD8688 - ហ្គេមកម្សាន្តកាក់និម្មិត</title>
+    <style>
+        :root {
+            --gold-light: #fff099;
+            --gold: #ffb700;
+            --cyan: #00f0ff;
+            --red: #ef4444;
+            --green: #16a34a;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background: radial-gradient(circle at top, #3b1475 0%, #16072e 55%, #0b0317 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 16px;
+            background: rgba(13, 4, 28, 0.94);
+            border-bottom: 2px solid var(--gold);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+        .brand {
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            background: linear-gradient(180deg, #fff7b2, var(--gold), #ff7b00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .controls { display: flex; align-items: center; gap: 8px; }
+        .wallet-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 2px solid var(--gold);
+            background: rgba(255, 183, 0, 0.14);
+            color: var(--gold-light);
+            font-weight: 800;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .mini-btn {
+            padding: 7px 12px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(255, 183, 0, 0.6);
+            background: #28104e;
+            color: #fff;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .cats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 12px 6px;
+        }
+        .cat-btn {
+            padding: 7px 15px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 183, 0, 0.45);
+            background: rgba(24, 9, 49, 0.9);
+            color: #d8c8f5;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .cat-btn.active {
+            background: linear-gradient(180deg, var(--gold-light), var(--gold));
+            color: #240d00;
+            border-color: #fff;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+            gap: 14px;
+            padding: 14px 16px 28px;
+            max-width: 1080px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        .card {
+            position: relative;
+            border-radius: 20px;
+            border: 2px solid var(--gold);
+            padding: 18px 12px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+            transition: transform 0.15s ease;
+        }
+        .card:active { transform: scale(0.96); }
+        .hot {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: #ff1e56;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+        .emoji { font-size: 46px; margin: 8px 0; }
+        .title { font-weight: 900; font-size: 14px; color: var(--gold-light); }
+        .meta { font-size: 12px; color: #f3e8ff; margin-top: 4px; }
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(7, 2, 16, 0.86);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 60;
+        }
+        .modal.open { display: flex; }
+        .modal-box {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            background: linear-gradient(160deg, #3c1778, #180733);
+            border: 2px solid var(--gold);
+            border-radius: 22px;
+            padding: 22px 18px;
+            text-align: center;
+            max-height: 88vh;
+            overflow-y: auto;
+        }
+        .close-x {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: var(--red);
+            color: #fff;
+            font-weight: 900;
+            cursor: pointer;
+        }
+        .status {
+            margin: 12px 0;
+            padding: 10px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.38);
+            color: var(--cyan);
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .reels {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 14px 0;
+        }
+        .reel {
+            height: 86px;
+            border-radius: 14px;
+            background: #0d031c;
+            border: 2px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+        .btn-play {
+            width: 100%;
+            padding: 13px;
+            border-radius: 999px;
+            border: 2px solid #fff;
+            background: linear-gradient(180deg, var(--gold-light), var(--gold));
+            color: #260e00;
+            font-weight: 900;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        .btn-play:disabled { opacity: 0.6; cursor: not-allowed; }
+        .packs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .pack {
+            padding: 14px;
+            border-radius: 14px;
+            border: 1.5px solid var(--gold);
+            background: rgba(14, 4, 28, 0.78);
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .history { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; text-align: left; }
+        .hist-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.35);
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">GD8688</div>
+        <div class="controls">
+            <button class="wallet-btn" onclick="openModal('walletModal')">
+                <span>🪙</span><span id="coinsText">500.00</span><span>+</span>
+            </button>
+            <button class="mini-btn" onclick="openModal('historyModal')">ប្រវត្តិ</button>
+        </div>
+    </header>
+
+    <div class="cats">
+        <button class="cat-btn active" onclick="filterCat('ALL', this)">ALL</button>
+        <button class="cat-btn" onclick="filterCat('HOT', this)">HOT</button>
+        <button class="cat-btn" onclick="filterCat('SLOT', this)">SLOT</button>
+        <button class="cat-btn" onclick="filterCat('FISH', this)">FISH</button>
+        <button class="cat-btn" onclick="filterCat('OTHER', this)">OTHER</button>
+    </div>
+
+    <main id="gamesGrid" class="grid"></main>
+
+    <div id="gameModal" class="modal">
+        <div class="modal-box">
+            <button class="close-x" onclick="closeModal('gameModal')">✕</button>
+            <h3 id="gameTitle" style="color:var(--gold-light);font-size:18px;">GAME</h3>
+            <div id="gameStatus" class="status">ចុចប៊ូតុងខាងក្រោមដើម្បីលេង</div>
+            <div class="reels">
+                <div id="r1" class="reel">🪙</div>
+                <div id="r2" class="reel">👑</div>
+                <div id="r3" class="reel">💎</div>
+            </div>
+            <button id="spinBtn" class="btn-play" onclick="spinGame()">លេងឥឡូវនេះ</button>
+        </div>
+    </div>
+
+    <div id="walletModal" class="modal">
+        <div class="modal-box">
+            <button class="close-x" onclick="closeModal('walletModal')">✕</button>
+            <h3 style="color:var(--gold-light);font-size:18px;">ទទួលកាក់និម្មិតសាកល្បង</h3>
+            <div class="packs">
+                <div class="pack" onclick="claimCoins(50)">🪙 +50</div>
+                <div class="pack" onclick="claimCoins(100)">🪙 +100</div>
+                <div class="pack" onclick="claimCoins(250)">💰 +250</div>
+                <div class="pack" onclick="claimCoins(500)">👑 +500</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="historyModal" class="modal">
+        <div class="modal-box">
+            <button class="close-x" onclick="closeModal('historyModal')">✕</button>
+            <h3 style="color:var(--gold-light);font-size:18px;">ប្រវត្តិការលេងហ្គេម</h3>
+            <div id="historyList" class="history">
+                <div class="hist-row"><span>មិនទាន់មានប្រវត្តិលេងទេ</span><span>-</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const GAMES = [
+            { id: 1, title: 'GOLD BUFFALO', cat: 'SLOT', hot: true, emoji: '🦬', min: 10, bg: 'linear-gradient(160deg,#b45309,#451a03)' },
+            { id: 2, title: 'GOD OF WEALTH', cat: 'SLOT', hot: true, emoji: '🧧', min: 10, bg: 'linear-gradient(160deg,#dc2626,#7f1d1d)' },
+            { id: 3, title: 'MAHJONG WAYS', cat: 'SLOT', hot: true, emoji: '🀄', min: 20, bg: 'linear-gradient(160deg,#059669,#064e3b)' },
+            { id: 4, title: 'GOLDEN FISHER', cat: 'FISH', hot: true, emoji: '🦈', min: 10, bg: 'linear-gradient(160deg,#0284c7,#0c4a6e)' },
+            { id: 5, title: 'OCEAN KING 3D', cat: 'FISH', hot: false, emoji: '🐉', min: 15, bg: 'linear-gradient(160deg,#2563eb,#1e1b4b)' },
+            { id: 6, title: 'ROYAL WHEEL', cat: 'OTHER', hot: false, emoji: '🎡', min: 20, bg: 'linear-gradient(160deg,#db2777,#500724)' }
+        ];
+        const SYMBOLS = ['🪙', '👑', '💎', '🧧', '🔥', '🍀'];
+        let coins = 500, currentCat = 'ALL', activeGame = null, isSpinning = false, history = [];
+
+        function openModal(id) { document.getElementById(id).classList.add('open'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+        function render() {
+            document.getElementById('coinsText').textContent = coins.toFixed(2);
+            const grid = document.getElementById('gamesGrid');
+            grid.innerHTML = '';
+            GAMES.filter(g => currentCat === 'ALL' || (currentCat === 'HOT' ? g.hot : g.cat === currentCat)).forEach(g => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.style.background = g.bg;
+                card.innerHTML = `${g.hot ? '<div class="hot">HOT</div>' : ''}<div class="emoji">${g.emoji}</div><div class="title">${g.title}</div><div class="meta">ប្រើ ${g.min} 🪙 / ដង</div>`;
+                card.onclick = () => {
+                    activeGame = g;
+                    document.getElementById('gameTitle').textContent = g.title;
+                    document.getElementById('gameStatus').textContent = `ចំណាយ ${g.min} 🪙 ក្នុងមួយដង`;
+                    openModal('gameModal');
+                };
+                grid.appendChild(card);
+            });
+            const hEl = document.getElementById('historyList');
+            hEl.innerHTML = history.length
+                ? history.map(i => `<div class="hist-row"><span>${i.title}</span><strong style="color:${i.net >= 0 ? '#4ade80' : '#f87171'};">${i.net >= 0 ? '+' : ''}${i.net} 🪙</strong></div>`).join('')
+                : '<div class="hist-row"><span>មិនទាន់មានប្រវត្តិលេងទេ</span><span>-</span></div>';
+        }
+
+        function filterCat(cat, btn) {
+            currentCat = cat;
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            render();
+        }
+
+        function claimCoins(amount) {
+            coins += amount;
+            render();
+            closeModal('walletModal');
+        }
+
+        function spinGame() {
+            if (!activeGame || isSpinning) return;
+            if (coins < activeGame.min) {
+                document.getElementById('gameStatus').textContent = 'កាក់មិនគ្រប់គ្រាន់! សូមចុច 🪙+ ដើម្បីទទួលកាក់។';
+                return;
+            }
+            isSpinning = true;
+            document.getElementById('spinBtn').disabled = true;
+            coins -= activeGame.min;
+            render();
+            let ticks = 0;
+            const timer = setInterval(() => {
+                ticks++;
+                const a = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
+                const b = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
+                const c = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
+                document.getElementById('r1').textContent = a;
+                document.getElementById('r2').textContent = b;
+                document.getElementById('r3').textContent = c;
+                if (ticks >= 10) {
+                    clearInterval(timer);
+                    const won = (a === b && b === c) ? activeGame.min * 5 : ((a === b || b === c || a === c) ? Math.round(activeGame.min * 1.5) : 0);
+                    coins += won;
+                    history.unshift({ title: activeGame.title, net: won - activeGame.min });
+                    render();
+                    document.getElementById('gameStatus').textContent = won > 0 ? `🎉 ឈ្នះ +${won} 🪙` : `សាកល្បងម្ដងទៀត (-${activeGame.min} 🪙)`;
+                    isSpinning = false;
+                    document.getElementById('spinBtn').disabled = false;
+                }
+            }, 70);
+        }
+        render();
+    </script>
+</body>
+</html>
