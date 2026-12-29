@@ -1,4 +1,4 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="km">
 <head>
     <meta charset="UTF-8">
@@ -71,6 +71,87 @@
             font-size: 13px;
             cursor: pointer;
         }
+        /* Login Screen */
+        .login-wrap {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+            text-align: center;
+            background: radial-gradient(circle at 50% 35%, #4b1d95 0%, #1a0933 70%, #0b0317 100%);
+        }
+        .login-logo {
+            font-size: clamp(44px, 10vw, 76px);
+            font-weight: 900;
+            letter-spacing: 2px;
+            background: linear-gradient(180deg, #fff7b2 0%, var(--gold) 48%, #ff7b00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 5px 0 #6e3400);
+        }
+        .login-sub {
+            color: var(--gold-light);
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin: 6px 0 20px;
+            font-weight: 700;
+        }
+        .login-card {
+            width: 100%;
+            max-width: 360px;
+            background: rgba(40, 16, 78, 0.9);
+            border: 2px solid var(--gold);
+            border-radius: 22px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+        }
+        .login-input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(255, 183, 0, 0.55);
+            background: rgba(11, 3, 23, 0.92);
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+        }
+        .btn-login-gold {
+            width: 100%;
+            padding: 12px;
+            border-radius: 999px;
+            border: 2px solid #fff;
+            background: linear-gradient(180deg, var(--gold-light), var(--gold));
+            color: #260e00;
+            font-size: 15px;
+            font-weight: 900;
+            cursor: pointer;
+        }
+        .btn-demo-green {
+            width: 100%;
+            padding: 12px;
+            border-radius: 999px;
+            border: 2px solid #bbf7d0;
+            background: linear-gradient(180deg, #22c55e, var(--green));
+            color: #fff;
+            font-size: 15px;
+            font-weight: 900;
+            cursor: pointer;
+        }
+        .user-badge {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--gold-light);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 183, 0, 0.45);
+            padding: 6px 10px;
+            border-radius: 999px;
+        }
+        .hidden { display: none !important; }
         .cats {
             display: flex;
             flex-wrap: wrap;
@@ -223,28 +304,62 @@
             background: rgba(0, 0, 0, 0.35);
             font-size: 13px;
         }
+        .toast {
+            position: fixed;
+            top: 66px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #240c4a;
+            border: 1.5px solid var(--gold);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 800;
+            z-index: 120;
+            display: none;
+        }
+        .toast.show { display: block; }
     </style>
 </head>
 <body>
-    <header class="topbar">
-        <div class="brand">GD8688</div>
-        <div class="controls">
-            <button class="wallet-btn" onclick="openModal('walletModal')">
-                <span>🪙</span><span id="coinsText">500.00</span><span>+</span>
-            </button>
-            <button class="mini-btn" onclick="openModal('historyModal')">ប្រវត្តិ</button>
+    <div id="toast" class="toast"></div>
+
+    <section id="loginScreen" class="login-wrap">
+        <div class="login-logo">GD8688</div>
+        <div class="login-sub">VIRTUAL COIN PLAYABLE TEST BUILD</div>
+        <form class="login-card" onsubmit="loginAccount(event)">
+            <input id="accountInput" class="login-input" type="text" value="00902286" placeholder="លេខគណនី / Account ID" required>
+            <input id="passwordInput" class="login-input" type="password" value="123456" placeholder="ពាក្យសម្ងាត់ / Password" required>
+            <button type="submit" class="btn-login-gold">ចូលប្រព័ន្ធ (Login)</button>
+            <button type="button" class="btn-demo-green" onclick="quickDemoPlay()">លេងសាកល្បងភ្លាមៗ (500 🪙)</button>
+        </form>
+    </section>
+
+    <div id="lobbyApp" class="hidden">
+        <header class="topbar">
+            <div class="brand">GD8688</div>
+            <div class="controls">
+                <span id="accountBadge" class="user-badge">ID: 00902286</span>
+                <button class="wallet-btn" onclick="openModal('walletModal')">
+                    <span>🪙</span><span id="coinsText">500.00</span><span>+</span>
+                </button>
+                <button class="mini-btn" onclick="openModal('qrModal')">Scan KHQR</button>
+                <button class="mini-btn" onclick="openModal('historyModal')">ប្រវត្តិ</button>
+                <button class="mini-btn" onclick="logoutAccount()">ចាកចេញ</button>
+            </div>
+        </header>
+
+        <div class="cats">
+            <button class="cat-btn active" onclick="filterCat('ALL', this)">ALL</button>
+            <button class="cat-btn" onclick="filterCat('HOT', this)">HOT</button>
+            <button class="cat-btn" onclick="filterCat('SLOT', this)">SLOT</button>
+            <button class="cat-btn" onclick="filterCat('FISH', this)">FISH</button>
+            <button class="cat-btn" onclick="filterCat('OTHER', this)">OTHER</button>
         </div>
-    </header>
 
-    <div class="cats">
-        <button class="cat-btn active" onclick="filterCat('ALL', this)">ALL</button>
-        <button class="cat-btn" onclick="filterCat('HOT', this)">HOT</button>
-        <button class="cat-btn" onclick="filterCat('SLOT', this)">SLOT</button>
-        <button class="cat-btn" onclick="filterCat('FISH', this)">FISH</button>
-        <button class="cat-btn" onclick="filterCat('OTHER', this)">OTHER</button>
+        <main id="gamesGrid" class="grid"></main>
     </div>
-
-    <main id="gamesGrid" class="grid"></main>
 
     <div id="gameModal" class="modal">
         <div class="modal-box">
@@ -270,6 +385,23 @@
                 <div class="pack" onclick="claimCoins(250)">💰 +250</div>
                 <div class="pack" onclick="claimCoins(500)">👑 +500</div>
             </div>
+            <button class="btn-play" style="margin-top:12px;" onclick="closeModal('walletModal'); openModal('qrModal');">ទិញតាម Scan KHQR</button>
+        </div>
+    </div>
+
+    <div id="qrModal" class="modal">
+        <div class="modal-box">
+            <button class="close-x" onclick="closeModal('qrModal')">✕</button>
+            <h3 style="color:var(--gold-light);font-size:18px;">Scan KHQR ទូទាត់ប្រាក់</h3>
+            <p style="font-size:13px;color:#e9d5ff;margin-top:6px;">ឈ្មោះ៖ <strong>ឈីន សុខលីន</strong></p>
+            <p style="font-size:12px;color:var(--gold-light);margin-top:4px;">គណនី៖ 088 381 4499 (KHR / USD)</p>
+            <img src="assets/khqr.png" alt="KHQR" style="width:100%;max-width:240px;border-radius:14px;border:2px solid var(--gold);margin:12px auto;display:block;">
+            <div class="packs">
+                <div class="pack" onclick="confirmQrTopup(50, '1.99 USD')">50 🪙<br><small>1.99 USD</small></div>
+                <div class="pack" onclick="confirmQrTopup(100, '3.49 USD')">100 🪙<br><small>3.49 USD</small></div>
+                <div class="pack" onclick="confirmQrTopup(250, '32,000 ៛')">250 🪙<br><small>32,000 ៛</small></div>
+                <div class="pack" onclick="confirmQrTopup(500, '60,000 ៛')">500 🪙<br><small>60,000 ៛</small></div>
+            </div>
         </div>
     </div>
 
@@ -293,10 +425,45 @@
             { id: 6, title: 'ROYAL WHEEL', cat: 'OTHER', hot: false, emoji: '🎡', min: 20, bg: 'linear-gradient(160deg,#db2777,#500724)' }
         ];
         const SYMBOLS = ['🪙', '👑', '💎', '🧧', '🔥', '🍀'];
-        let coins = 500, currentCat = 'ALL', activeGame = null, isSpinning = false, history = [];
+        let accountId = '00902286', coins = 500, currentCat = 'ALL', activeGame = null, isSpinning = false, history = [];
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+        }
 
         function openModal(id) { document.getElementById(id).classList.add('open'); }
         function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+        function enterLobby(idVal, toastMsg) {
+            accountId = idVal || '00902286';
+            document.getElementById('accountBadge').textContent = 'ID: ' + accountId;
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('lobbyApp').classList.remove('hidden');
+            render();
+            showToast(toastMsg);
+        }
+
+        function loginAccount(e) {
+            e.preventDefault();
+            const idVal = document.getElementById('accountInput').value.trim() || '00902286';
+            if (idVal.toLowerCase() === 'admin' && coins < 5000) coins = 9999;
+            enterLobby(idVal, 'ចូលប្រព័ន្ធជោគជ័យ!');
+        }
+
+        function quickDemoPlay() {
+            if (coins < 500) coins = 500;
+            enterLobby('00902286', 'ចាប់ផ្ដើមលេងសាកល្បង (500 🪙)!');
+        }
+
+        function logoutAccount() {
+            document.getElementById('lobbyApp').classList.add('hidden');
+            document.getElementById('loginScreen').classList.remove('hidden');
+            showToast('បានចាកចេញពីគណនី');
+        }
 
         function render() {
             document.getElementById('coinsText').textContent = coins.toFixed(2);
@@ -334,6 +501,14 @@
             closeModal('walletModal');
         }
 
+        function confirmQrTopup(amount, priceLabel) {
+            coins += amount;
+            history.unshift({ title: `KHQR (${priceLabel})`, net: amount });
+            render();
+            closeModal('qrModal');
+            showToast(`បានបញ្ជាក់ KHQR +${amount} 🪙`);
+        }
+
         function spinGame() {
             if (!activeGame || isSpinning) return;
             if (coins < activeGame.min) {
@@ -365,6 +540,7 @@
                 }
             }, 70);
         }
+        document.getElementById('accountBadge').textContent = 'ID: ' + accountId;
         render();
     </script>
 </body>
